@@ -12,6 +12,7 @@ on:
       - 'assets/maida-kosser.jpg'
       - 'assets/sources/**'
       - 'assets/icons/**'
+      - 'assets/projects/**'
       - '.github/workflows/profile.yml'
 permissions:
   contents: write

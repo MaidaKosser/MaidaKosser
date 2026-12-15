@@ -32,3 +32,5 @@ Public GitHub stats and UTC streaks refresh daily. The top-repository card ranks
 The compact layout uses original flower/orbit motifs, six project-specific illustrations, credential tickets with real small previews, an 18-icon featured toolkit, flame/trophy streak icons, a contribution constellation graph from the last 84 calendar days, and one row of four linked social icons. Full skill and repository lists are expandable. Credit only: Designed by MaidaKosser. No additional license was added.
 
 The HTML preview has working Light/Dark toggle buttons. The README adapts image colors to GitHub theme and includes manual links to the fixed-theme variants. GitHub does not run arbitrary JavaScript toggle controls within a README.
+
+Streamlit and Vercel are both included in the featured icon shelf. All three internship tiles open LinkedIn company pages (U Devs uses the exact supplied URL). Project cards keep concise descriptions; expandable project notes retain the fuller descriptions. The POS preview uses an original repository class diagram; other cards use original illustrations when no suitable repository screenshot is available.

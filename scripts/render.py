@@ -432,6 +432,22 @@ def footer():
     return im,save(im,'footer.png')
 
 
+def signature():
+    im=Image.new('RGB',(1200,170),BG);d=ImageDraw.Draw(im)
+    d.arc((104,-72,1096,247),8,172,fill=BORDER,width=2)
+    for cx,cy,r,color in [(112,78,29,LILAC),(1086,82,31,MINT)]:
+        bloom(d,cx,cy,r,color)
+    for x,y,r in [(201,53,5),(995,40,5),(1017,122,4),(171,128,4)]:
+        sparkle(d,x,y,r,MINT)
+    for value,y,size,color,bold in [('Designed by',31,18,MUTED,False),('Maida Kosser',62,43,LILAC,True)]:
+        width=font(size,bold).getlength(value)
+        text(d,(600-width/2,y),value,size,color,bold)
+    d.line((487,132,560,132),fill=BORDER,width=1)
+    d.line((640,132,713,132),fill=BORDER,width=1)
+    sparkle(d,600,132,6,MINT)
+    return im,save(im,'signature.png')
+
+
 def experience_card(p):
     im=base(1200,190);d=ImageDraw.Draw(im)
     items=[('U Devs','MERN internship','Oct 2025 - Jan 2026'),('CodeAlpha','Frontend internship','Sep - Oct 2025'),('Elevvo Pathways','Frontend internship','Sep - Oct 2025')]
@@ -555,6 +571,12 @@ def prose_preview(lines):
     preview_blocks.append(im)
 
 
+def project_notes(p):
+    return '<details><summary>Project notes</summary><ul>'+''.join(
+        '<li><a href="'+escape(item['url'],quote=True)+'">'+escape(item['title'])+'</a>: '+
+        escape(item.get('details',item['description']))+'</li>' for item in p['projects'])+'</ul></details>'
+
+
 def build():
     p=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
     a=json.loads((ROOT/'data/activity.json').read_text(encoding='utf-8'))
@@ -585,6 +607,7 @@ def build():
         if i%2:
             pair_preview(cards[-2:])
             md.append('<p align="center">\n'+'\n'.join(card_html[-2:])+'\n</p>')
+    md.append(project_notes(p))
     md.append('<details><summary>Explore my other public projects</summary>\n\n'+'\n'.join(f"- [{x['title']}]({x['url']})" for x in p['additional_projects'])+'\n\n</details>')
     section('services','04','What I do.','From the first screen to the supporting workflow.')
     panel(services(),'Responsive frontend interfaces · React Native mobile UI · Node and NestJS APIs · SQL and NoSQL database workflows')
@@ -641,7 +664,8 @@ def build():
     for i,im in enumerate(social_images):row.paste(im,(i*305,0))
     preview_blocks.append(row)
     md.append('<p align="center">'+' '.join(social_html)+'</p>')
-    md.append('<p align="center"><sub>Designed by MaidaKosser</sub></p>')
+    im,src=signature();preview_blocks.append(im)
+    md.append(img(src,'Designed by Maida Kosser — original Moonlit Bloom profile design'))
     (ROOT/f'README-{THEME}.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
     # Actual image assets composed for a shareable design overview, not a browser screenshot.
     height=sum(b.height for b in preview_blocks)+24*(len(preview_blocks)+1)
@@ -736,7 +760,9 @@ def make_comparison():
             im=Image.open(ROOT/'assets/generated'/theme/f'social-{j+1:02d}.png').convert('RGB')
             im=im.resize((171,71),Image.Resampling.LANCZOS)
             canvas.paste(im,(x+22+j*185,y))
-        d.text((x+22,1620),'Designed by MaidaKosser',font=font(19,True),fill='#c4adff' if theme=='dark' else '#7750aa')
+        im=Image.open(ROOT/'assets/generated'/theme/'signature.png').convert('RGB')
+        im=im.resize((726,103),Image.Resampling.LANCZOS)
+        canvas.paste(im,(x+22,1535))
     canvas.save(ROOT/'MaidaKosser-light-dark-preview.png',optimize=True)
 
 

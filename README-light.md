@@ -45,6 +45,8 @@ RESTful APIs · Postman · Vercel · VS Code · Jira · Wireframing · Responsiv
 <a href="https://github.com/MaidaKosser/portfolio-of-maida"><img src="assets/generated/light/project-06.gif" alt="Portfolio: My projects, interfaces and coding experiments. Stack: Web · UI Design." width="48%" /></a>
 </p>
 
+<details><summary>Project notes</summary><ul><li><a href="https://github.com/Solar-IQ/solariq-mobile">SolarIQ</a>: Solar monitoring with dashboards, billing and a chatbot. I led frontend development.</li><li><a href="https://github.com/MaidaKosser/Phishing_Detection_System">Phishing Detection</a>: Team project classifying URLs with machine learning, a Flask API and a React interface.</li><li><a href="https://github.com/MaidaKosser/Point-of-Sale-System">Point of Sale</a>: Retail application with product management, stock tracking, checkout and receipts.</li><li><a href="https://github.com/moazam-attiq/555-Management-System">555 Inventory</a>: Inventory application for tracking stock and managing business operations.</li><li><a href="https://github.com/MaidaKosser/LabLink">LabLink</a>: Mobile lab-test booking with Firebase, designed to make diagnostic services easier to access.</li><li><a href="https://github.com/MaidaKosser/portfolio-of-maida">Portfolio</a>: My personal space for software, interface experiments and the projects I build along the way.</li></ul></details>
+
 <details><summary>Explore my other public projects</summary>
 
 - [AirportManagementSystem](https://github.com/MaidaKosser/AirportManagementSystem)
@@ -167,4 +169,4 @@ UTC contribution dates. The current streak can include yesterday when today is q
 
 <p align="center"><a href="https://maidakosser.github.io/portfolio-of-maida/"><img src="assets/generated/light/social-01.gif" alt="Portfolio - connect with Maida Kosser" width="23%" /></a> <a href="https://www.linkedin.com/in/maida-kosser/"><img src="assets/generated/light/social-02.gif" alt="LinkedIn - connect with Maida Kosser" width="23%" /></a> <a href="https://github.com/MaidaKosser"><img src="assets/generated/light/social-03.gif" alt="GitHub - connect with Maida Kosser" width="23%" /></a> <a href="mailto:maidakosser01@gmail.com"><img src="assets/generated/light/social-04.gif" alt="Email - connect with Maida Kosser" width="23%" /></a></p>
 
-<p align="center"><sub>Designed by MaidaKosser</sub></p>
+<img src="assets/generated/light/signature.gif" alt="Designed by Maida Kosser — original Moonlit Bloom profile design" width="100%" />

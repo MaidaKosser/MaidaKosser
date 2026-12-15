@@ -32,8 +32,8 @@ def main():
     for marker in ('about','stack','projects','experience','certificates','github','snake','connect','achievements','top-repo','quote'):
         assert f'name="{marker}"' in readme
     assert 'Prisma' not in json.dumps(p) and 'PostgreSQL' not in json.dumps(p)
-    assert all(word in p['skills'] for word in ['WordPress','InVideo','SQA','Technical Documentation'])
-    assert 'Designed by MaidaKosser' in readme
+    assert all(word in p['skills'] for word in ['WordPress','InVideo','SQA','Technical Documentation','Streamlit','Vercel'])
+    assert 'Designed by Maida Kosser' in readme
     assert 'href="README-light.md"' in readme and 'href="README-dark.md"' in readme
     assert 'SQA' in readme and 'MERN stack developer' in readme
     assert hashlib.sha256((ROOT/p['photo']['path']).read_bytes()).hexdigest() == p['photo']['sha256']
@@ -76,11 +76,11 @@ def main():
         assert len(titles) == len(a['days']) + 1
         preview=(ROOT/f'preview-{theme}.html').read_text(encoding='utf-8')
         parser=Links();parser.feed(preview)
-        for kind,items in [('project',p['projects']),('credential',p['certificates']),('social',p['socials'])]:
+        for kind,items in [('project',p['projects']),('credential',p['certificates']),('social',p['socials']),('internship',p['internships'])]:
             for index,item in enumerate(items,1):
                 assert item['url'], item['title']+' must have a destination'
                 assert parser.images[f'assets/generated/{theme}/{kind}-{index:02d}.gif']==item['url'],item['title']
-        assert 'Designed by MaidaKosser' in preview
+        assert 'Designed by Maida Kosser' in preview
         assert '3.71' not in preview
         paragraphs=re.findall(r'<p align="center">(.*?)</p>',preview,re.S)
         assert any(all(f'social-{j:02d}.gif' in part for j in range(1,5)) for part in paragraphs), 'Social icons must share one row'
@@ -88,9 +88,10 @@ def main():
     if not p['photo'].get('approved_for_display'):
         assert p['photo']['path'] not in readme, 'The rejected photo must not be displayed'
     assert (ROOT/'assets/generated/dark/hero-still.png').read_bytes() != (ROOT/'assets/generated/light/hero-still.png').read_bytes()
+    assert all(item['description'].strip() for item in p['projects'])
     for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py']:
         compile((ROOT/file).read_text(encoding='utf-8'), file, 'exec')
-    print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for all 6 projects, 8 credentials and 4 socials in both themes; CGPA 3.7; requested skills; original photo bytes; all GIF frames; calendar/streak checks.')
+    print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for 6 projects, 8 credentials, 4 socials and 3 internships in both themes; Streamlit + Vercel; project descriptions; CGPA 3.7; archived photo bytes; all GIF frames; calendar/streak checks.')
 
 
 if __name__ == '__main__': main()
