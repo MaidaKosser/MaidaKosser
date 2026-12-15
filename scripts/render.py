@@ -517,10 +517,10 @@ def quote_card(p):
 
 
 def social_card(social,i):
-    im=base(280,116);d=ImageDraw.Draw(im)
-    draw_icon(im,social['title'],115,14,50)
-    width=font(22,True).getlength(social['title'])
-    text(d,(140-width/2,78),social['title'],22,LILAC,True)
+    im=base(280,154);d=ImageDraw.Draw(im)
+    draw_icon(im,social['title'],106,13,68)
+    width=font(30,True).getlength(social['title'])
+    text(d,(140-width/2,104),social['title'],30,LILAC,True)
     return im,save(im,f'social-{i+1:02d}.png')
 
 
@@ -660,7 +660,7 @@ def build():
     for i,social in enumerate(p['socials']):
         im,src=social_card(social,i);social_images.append(im)
         social_html.append('<a href="'+escape(social['url'],quote=True)+'">'+img(src,social['title']+' - connect with Maida Kosser','23%')+'</a>')
-    row=Image.new('RGB',(1200,116),BG)
+    row=Image.new('RGB',(1200,154),BG)
     for i,im in enumerate(social_images):row.paste(im,(i*305,0))
     preview_blocks.append(row)
     md.append('<p align="center">'+' '.join(social_html)+'</p>')
@@ -722,16 +722,9 @@ def build_themes():
         configure_theme(theme);build()
     light=(ROOT/'README-light.md').read_text(encoding='utf-8')
     adaptive=re.sub(r'<img\b[^>]*>',theme_picture,light)
-    adaptive=adaptive.replace('\n\n<p align="center">', '\n\n<p align="center"><a href="README-light.md">☀ Light</a> &nbsp; / &nbsp; <a href="README-dark.md">☾ Dark</a></p>\n\n<p align="center">',1)
     (ROOT/'README.md').write_text(adaptive,encoding='utf-8')
-    html='''<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MaidaKosser — light & dark preview</title>
-<style>body{margin:0;background:#100e20;color:#f5efff;font:15px system-ui}nav{display:flex;gap:12px;align-items:center;justify-content:center;padding:16px;position:sticky;top:0;background:inherit}button,a{font:inherit;border:1px solid #aa8dcd;border-radius:24px;padding:10px 22px;color:inherit;background:transparent;text-decoration:none}button{cursor:pointer}button[aria-pressed=true]{background:#7750aa;color:white}iframe{border:0;width:100%;height:calc(100vh - 78px)}@media(max-width:600px){nav{gap:6px;padding:10px}button,a{padding:9px 12px}}</style>
-<nav aria-label="Preview theme"><button id="dark" aria-pressed="true">☾ Dark</button><button id="light" aria-pressed="false">☀ Light</button><a href="README.md">README</a></nav>
-<iframe id="profile" title="Clickable README preview" src="preview-dark.html"></iframe>
-<script>function theme(t){document.getElementById('profile').src='preview-'+t+'.html';document.body.style.background=t==='light'?'#fff9fc':'#100e20';document.body.style.color=t==='light'?'#352548':'#f5efff';for(const id of ['dark','light'])document.getElementById(id).setAttribute('aria-pressed',String(id===t));}for(const id of ['dark','light'])document.getElementById(id).onclick=()=>theme(id);</script></html>'''
-    (ROOT/'preview.html').write_text(html,encoding='utf-8')
+    from export_preview import write_preview
+    write_preview(portable=False,filename='preview.html')
     make_comparison()
     print('Built light and dark artwork, adaptive README, and clickable theme preview.')
 
@@ -758,7 +751,7 @@ def make_comparison():
             canvas.paste(im,(x+22,y));y+=im.height+18
         for j in range(4):
             im=Image.open(ROOT/'assets/generated'/theme/f'social-{j+1:02d}.png').convert('RGB')
-            im=im.resize((171,71),Image.Resampling.LANCZOS)
+            im=im.resize((171,94),Image.Resampling.LANCZOS)
             canvas.paste(im,(x+22+j*185,y))
         im=Image.open(ROOT/'assets/generated'/theme/'signature.png').convert('RGB')
         im=im.resize((726,103),Image.Resampling.LANCZOS)

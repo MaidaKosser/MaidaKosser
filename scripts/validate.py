@@ -34,7 +34,7 @@ def main():
     assert 'Prisma' not in json.dumps(p) and 'PostgreSQL' not in json.dumps(p)
     assert all(word in p['skills'] for word in ['WordPress','InVideo','SQA','Technical Documentation','Streamlit','Vercel'])
     assert 'Designed by Maida Kosser' in readme
-    assert 'href="README-light.md"' in readme and 'href="README-dark.md"' in readme
+    assert 'href="README-light.md"' not in readme and 'href="README-dark.md"' not in readme
     assert 'SQA' in readme and 'MERN stack developer' in readme
     assert hashlib.sha256((ROOT/p['photo']['path']).read_bytes()).hexdigest() == p['photo']['sha256']
     pictures=readme.count('<picture>')
