@@ -8,6 +8,8 @@ import math
 import re
 import textwrap
 import hashlib
+import base64
+import io
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'generated'
@@ -154,6 +156,25 @@ def hero():
     text(d,(51,399),'GUJRANWALA, PK  /  GIFT UNIVERSITY',13,MUTED,mono=True)
     pill(d,889,394,'<maida />',LILAC,15)
     d.line([(555,303),(587,288),(619,306),(651,289),(683,304)],fill=MINT,width=2)
+    p=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
+    if p['photo'].get('approved_for_display'):
+        # Preserve the exact uploaded photo inside SVG, avoiding GIF color quantization.
+        raw=(ROOT/p['photo']['path']).read_bytes()
+        encoded=base64.b64encode(raw).decode('ascii')
+        buffer=io.BytesIO();im.save(buffer,format='PNG')
+        background=base64.b64encode(buffer.getvalue()).decode('ascii')
+        svg=(f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">'
+             '<title>Maida Kosser — original unedited photograph, Moonlit Bloom</title>'
+             f'<image href="data:image/png;base64,{background}" width="1200" height="450"/>'
+             f'<image id="original-photo" href="data:image/webp;base64,{encoded}" x="837" y="81" width="280" height="280" preserveAspectRatio="xMidYMid meet"/>')
+        for i,(x,y) in enumerate([(697,92),(721,349),(1146,92),(782,389)]):
+            svg+=f'<circle cx="{x}" cy="{y}" r="3" fill="{MINT}"><animate attributeName="opacity" values=".25;1;.25" dur="3s" begin="{i*.3}s" repeatCount="indefinite"/></circle>'
+        svg+=f'<circle r="4" fill="{MINT}"><animateMotion dur="8s" repeatCount="indefinite" path="M 1170 227 A 209 205 0 1 1 752 227 A 209 205 0 1 1 1170 227"/></circle></svg>'
+        (OUT/'hero.svg').write_text(svg,encoding='utf-8')
+        still=im.copy();portrait=ImageOps.contain(Image.open(io.BytesIO(raw)).convert('RGB'),(280,280))
+        still.paste(portrait,(837+(280-portrait.width)//2,81+(280-portrait.height)//2))
+        still.save(OUT/'hero-still.png',optimize=True);TEXT_REGIONS.pop(id(im),None)
+        return OUT.relative_to(ROOT).as_posix()+'/hero.svg'
     frames=[];palette=im.quantize(colors=192)
     for n in range(36):
         frame=im.copy();fd=ImageDraw.Draw(frame);t=n/36*math.pi*2
@@ -583,8 +604,6 @@ def build():
     md=['<!-- Original design: Moonlit Bloom. Edit profile.json; run scripts/render.py. -->',img(hero(),'Maida Kosser — Software Engineer. React, MERN and React Native. Gujranwala, Pakistan.'),
         '<p align="center"><a href="#about">About</a> · <a href="#stack">Stack</a> · <a href="#projects">Projects</a> · <a href="#experience">Experience</a> · <a href="#certificates">Certificates</a> · <a href="#github">GitHub</a> · <a href="#connect">Connect</a></p>']
     preview_blocks.append(Image.open(OUT/'hero-still.png').copy())
-    if p['photo'].get('approved_for_display'):
-        md.insert(2,'<p align="center">'+img(p['photo']['path'],'Maida Kosser — original unedited photograph','220')+'</p>')
     prose_preview(['ABOUT  /  STACK  /  PROJECTS  /  EXPERIENCE  /  CERTIFICATES  /  GITHUB  /  CONNECT'])
     def section(anchor,num,title,subtitle):
         md.extend([f'<a name="{anchor}"></a>',heading(num,title,subtitle)])

@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 import hashlib
+import base64
 from html.parser import HTMLParser
 from PIL import Image
 from activity import streaks
@@ -71,6 +72,12 @@ def main():
         def handle_endtag(self,tag):
             if tag=='a' and self.stack:self.stack.pop()
     for theme in ['dark','light']:
+        if p['photo'].get('approved_for_display'):
+            hero=ET.parse(ROOT/f'assets/generated/{theme}/hero.svg')
+            photo=next(node for node in hero.iter() if node.attrib.get('id')=='original-photo')
+            raw=base64.b64decode(photo.attrib['href'].split(',',1)[1])
+            assert hashlib.sha256(raw).hexdigest()==p['photo']['sha256'], 'Both themes must embed the exact original photo'
+            assert not any(node.tag.endswith('filter') for node in hero.iter()), 'No photo filters'
         snake = ET.parse(ROOT/f'assets/generated/{theme}/contribution-snake.svg')
         titles = [x.text for x in snake.iter() if x.tag.endswith('title')]
         assert len(titles) == len(a['days']) + 1
@@ -89,9 +96,9 @@ def main():
         assert p['photo']['path'] not in readme, 'The rejected photo must not be displayed'
     assert (ROOT/'assets/generated/dark/hero-still.png').read_bytes() != (ROOT/'assets/generated/light/hero-still.png').read_bytes()
     assert all(item['description'].strip() for item in p['projects'])
-    for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py']:
+    for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py','scripts/export_preview.py']:
         compile((ROOT/file).read_text(encoding='utf-8'), file, 'exec')
-    print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for 6 projects, 8 credentials, 4 socials and 3 internships in both themes; Streamlit + Vercel; project descriptions; CGPA 3.7; archived photo bytes; all GIF frames; calendar/streak checks.')
+    print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for 6 projects, 8 credentials, 4 socials and 3 internships; original photo bytes identical in both themes; no photo filters; CGPA 3.7; all GIF frames; calendar/streak checks.')
 
 
 if __name__ == '__main__': main()
