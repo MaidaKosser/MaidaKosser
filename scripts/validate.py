@@ -96,7 +96,7 @@ def main():
         assert p['photo']['path'] not in readme, 'The rejected photo must not be displayed'
     assert (ROOT/'assets/generated/dark/hero-still.png').read_bytes() != (ROOT/'assets/generated/light/hero-still.png').read_bytes()
     assert all(item['description'].strip() for item in p['projects'])
-    for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py']:
+    for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py','scripts/export_preview.py']:
         compile((ROOT/file).read_text(encoding='utf-8'), file, 'exec')
     print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for 6 projects, 8 credentials, 4 socials and 3 internships; original photo bytes identical in both themes; no photo filters; CGPA 3.7; all GIF frames; calendar/streak checks.')
 
