@@ -23,6 +23,12 @@ CGPA is **3.7 / 4.00**, corrected by Maida. The profile highlights MERN, React N
 
 All six project cards link to the exact repositories in `profile.json`. SolarIQ and 555 Management System use the URLs supplied by Maida. All eight credential cards link to their provider records. Six original certificate images and the Google AI Fundamentals badge appear as small previews. HEC has a link only until its original image is supplied; no imitation certificate is shown.
 
-The saved portrait is 400 by 400 pixels. Its original bytes are preserved and it is shown without cropping. A higher-resolution original is required for a true HD replacement; no face or appearance edits have been made.
+The previously saved 400px watermarked portrait was rejected by Maida and is not displayed. An original unedited photo is still needed. Photos must be displayed directly, with no theme filters or GIF palette conversion. The current preview uses an MK monogram until the original is supplied.
 
 Public GitHub stats and UTC streaks refresh daily. The top-repository card ranks authored commits within the latest 100 public commit-search results and states that limit. The snake follows the real public contribution calendar. The quote remains awaiting Maida's choice. Credit reads **Designed by MaidaKosser**.
+
+## Moonlit Bloom update
+
+The compact layout uses original flower/orbit motifs, six project-specific illustrations, credential tickets with real small previews, an 18-icon featured toolkit, flame/trophy streak icons, a contribution constellation graph from the last 84 calendar days, and one row of four linked social icons. Full skill and repository lists are expandable. Credit only: Designed by MaidaKosser. No additional license was added.
+
+The HTML preview has working Light/Dark toggle buttons. The README adapts image colors to GitHub theme and includes manual links to the fixed-theme variants. GitHub does not run arbitrary JavaScript toggle controls within a README.

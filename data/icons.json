@@ -282,5 +282,11 @@
     "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/render.svg",
     "project": "Simple Icons",
     "license": "CC0 / respective brand terms"
+  },
+  "streamlit": {
+    "label": "Streamlit",
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/streamlit.svg",
+    "project": "Simple Icons",
+    "license": "CC0 / respective brand terms"
   }
 }

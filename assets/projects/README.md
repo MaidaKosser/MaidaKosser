@@ -1,0 +1,1 @@
+Point of Sale preview: original ClassDiagram.png from the linked repository, shown as a repository diagram. Other featured cards use original, project-specific illustrations where no suitable product screenshot was available.

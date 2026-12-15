@@ -56,44 +56,54 @@
     "WordPress",
     "InVideo",
     "SQA",
-    "Technical Documentation"
+    "Technical Documentation",
+    "Streamlit"
   ],
   "projects": [
     {
       "title": "SolarIQ",
-      "description": "Solar monitoring with dashboards, billing and a chatbot. I led frontend development.",
+      "description": "Live solar telemetry, billing and mobile dashboards.",
       "stack": "React · React Native · MongoDB",
-      "url": "https://github.com/Solar-IQ/solariq-mobile"
+      "url": "https://github.com/Solar-IQ/solariq-mobile",
+      "details": "Solar monitoring with dashboards, billing and a chatbot. I led frontend development."
     },
     {
       "title": "Phishing Detection",
-      "description": "Team project classifying URLs with machine learning, a Flask API and a React interface.",
+      "description": "A URL classifier with a React interface and Flask API.",
       "stack": "React · Flask · Machine Learning",
-      "url": "https://github.com/MaidaKosser/Phishing_Detection_System"
+      "url": "https://github.com/MaidaKosser/Phishing_Detection_System",
+      "details": "Team project classifying URLs with machine learning, a Flask API and a React interface."
     },
     {
       "title": "Point of Sale",
-      "description": "Retail application with product management, stock tracking, checkout and receipts.",
+      "description": "Products, stock, checkout and receipts in one flow.",
       "stack": "JavaScript · PHP · MySQL",
-      "url": "https://github.com/MaidaKosser/Point-of-Sale-System"
+      "url": "https://github.com/MaidaKosser/Point-of-Sale-System",
+      "details": "Retail application with product management, stock tracking, checkout and receipts.",
+      "image": "assets/projects/pos-diagram.png",
+      "image_source": "https://github.com/MaidaKosser/Point-of-Sale-System/blob/main/ClassDiagram.png",
+      "image_kind": "Original repository class diagram"
     },
     {
-      "title": "555 Inventory Management",
-      "description": "Inventory application for tracking stock and managing business operations.",
+      "title": "555 Inventory",
+      "description": "Stock tracking for everyday business operations.",
       "stack": "Inventory · Business Applications",
-      "url": "https://github.com/moazam-attiq/555-Management-System"
+      "url": "https://github.com/moazam-attiq/555-Management-System",
+      "details": "Inventory application for tracking stock and managing business operations."
     },
     {
       "title": "LabLink",
-      "description": "Mobile lab-test booking with Firebase, designed to make diagnostic services easier to access.",
+      "description": "Mobile lab-test booking with Firebase.",
       "stack": "React Native · Firebase",
-      "url": "https://github.com/MaidaKosser/LabLink"
+      "url": "https://github.com/MaidaKosser/LabLink",
+      "details": "Mobile lab-test booking with Firebase, designed to make diagnostic services easier to access."
     },
     {
-      "title": "Developer Portfolio",
-      "description": "My personal space for software, interface experiments and the projects I build along the way.",
+      "title": "Portfolio",
+      "description": "My projects, interfaces and coding experiments.",
       "stack": "Web · UI Design",
-      "url": "https://github.com/MaidaKosser/portfolio-of-maida"
+      "url": "https://github.com/MaidaKosser/portfolio-of-maida",
+      "details": "My personal space for software, interface experiments and the projects I build along the way."
     }
   ],
   "certificates": [
@@ -359,7 +369,54 @@
     "sha256": "55719090d8a2d5eead73cb12559ecb17e8fa1ce041a20b63666c8067791e80ca",
     "width": 400,
     "height": 400,
-    "preserve_original": true
+    "preserve_original": true,
+    "approved_for_display": false,
+    "status": "Rejected watermarked source; awaiting the unedited original"
   },
-  "credit": "Designed by MaidaKosser"
+  "credit": "Designed by MaidaKosser",
+  "design_name": "Moonlit Bloom",
+  "display_about": "MERN stack developer with a soft spot for thoughtful UI, SQA and clear documentation.",
+  "featured_skills": [
+    "React",
+    "MongoDB",
+    "Express",
+    "Node.js",
+    "React Native",
+    "NestJS",
+    "JavaScript",
+    "TypeScript",
+    "GraphQL",
+    "WordPress",
+    "InVideo",
+    "Figma",
+    "Firebase",
+    "MySQL",
+    "Git",
+    "Postman",
+    "SQA",
+    "Technical Documentation",
+    "Vercel",
+    "Streamlit"
+  ],
+  "license_preference": "Credit only: Designed by MaidaKosser",
+  "internships": [
+    {
+      "title": "U Devs",
+      "role": "MERN Stack Developer Intern",
+      "period": "Oct 2025 - Jan 2026",
+      "url": "https://www.linkedin.com/company/udevs-software-house/home/"
+    },
+    {
+      "title": "CodeAlpha",
+      "role": "Frontend Developer Intern",
+      "period": "Sep - Oct 2025",
+      "url": "https://www.linkedin.com/company/codealpha/"
+    },
+    {
+      "title": "Elevvo Pathways",
+      "role": "Frontend Web Development Intern",
+      "period": "Sep - Oct 2025",
+      "url": "https://www.linkedin.com/company/elevvopaths/"
+    }
+  ]
 }

@@ -34,6 +34,7 @@ def main():
     assert 'Prisma' not in json.dumps(p) and 'PostgreSQL' not in json.dumps(p)
     assert all(word in p['skills'] for word in ['WordPress','InVideo','SQA','Technical Documentation'])
     assert 'Designed by MaidaKosser' in readme
+    assert 'href="README-light.md"' in readme and 'href="README-dark.md"' in readme
     assert 'SQA' in readme and 'MERN stack developer' in readme
     assert hashlib.sha256((ROOT/p['photo']['path']).read_bytes()).hexdigest() == p['photo']['sha256']
     pictures=readme.count('<picture>')
@@ -48,7 +49,7 @@ def main():
             assert not any(n.tag.endswith('script') or n.tag.endswith('foreignObject') for n in tree.iter())
         else:
             with Image.open(path) as im: im.verify()
-            assert path.suffix == '.gif', f'{source} should be animated'
+            assert path.suffix == '.gif' or source==p['photo']['path'], f'{source} should be animated; photographs remain unprocessed'
     assert len(p['certificates']) == 8
     for item in p['projects'] + p['certificates'] + p['socials']:
         url = item['url']
@@ -81,6 +82,11 @@ def main():
                 assert parser.images[f'assets/generated/{theme}/{kind}-{index:02d}.gif']==item['url'],item['title']
         assert 'Designed by MaidaKosser' in preview
         assert '3.71' not in preview
+        paragraphs=re.findall(r'<p align="center">(.*?)</p>',preview,re.S)
+        assert any(all(f'social-{j:02d}.gif' in part for j in range(1,5)) for part in paragraphs), 'Social icons must share one row'
+        assert f'assets/generated/{theme}/momentum.gif' in preview
+    if not p['photo'].get('approved_for_display'):
+        assert p['photo']['path'] not in readme, 'The rejected photo must not be displayed'
     assert (ROOT/'assets/generated/dark/hero-still.png').read_bytes() != (ROOT/'assets/generated/light/hero-still.png').read_bytes()
     for file in ['scripts/activity.py','scripts/render.py','scripts/validate.py']:
         compile((ROOT/file).read_text(encoding='utf-8'), file, 'exec')
