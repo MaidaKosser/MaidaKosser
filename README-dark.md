@@ -1,6 +1,6 @@
 <!-- Original design: Moonlit Bloom. Edit profile.json; run scripts/render.py. -->
 
-<img src="assets/generated/dark/hero.gif" alt="Maida Kosser — Software Engineer. React, MERN and React Native. Gujranwala, Pakistan." width="100%" />
+<img src="assets/generated/dark/hero.svg" alt="Maida Kosser — Software Engineer. React, MERN and React Native. Gujranwala, Pakistan." width="100%" />
 
 <p align="center"><a href="#about">About</a> · <a href="#stack">Stack</a> · <a href="#projects">Projects</a> · <a href="#experience">Experience</a> · <a href="#certificates">Certificates</a> · <a href="#github">GitHub</a> · <a href="#connect">Connect</a></p>
 

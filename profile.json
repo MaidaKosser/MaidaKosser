@@ -365,13 +365,13 @@
     "proposed_quote": "A little magic, a lot of logic — I build what I imagine."
   },
   "photo": {
-    "path": "assets/maida-kosser.jpg",
-    "sha256": "55719090d8a2d5eead73cb12559ecb17e8fa1ce041a20b63666c8067791e80ca",
+    "path": "assets/photo-original/image.webp",
+    "sha256": "9f2252fa164461303687356db28331eb3fe631133168010af87672c3e2d7e28f",
     "width": 400,
     "height": 400,
     "preserve_original": true,
-    "approved_for_display": false,
-    "status": "Rejected watermarked source; awaiting the unedited original"
+    "approved_for_display": true,
+    "status": "Original attachment supplied by Maida; no filters, crops or appearance edits"
   },
   "credit": "Designed by Maida Kosser",
   "design_name": "Moonlit Bloom",

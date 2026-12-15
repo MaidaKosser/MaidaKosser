@@ -13,6 +13,7 @@ on:
       - 'assets/sources/**'
       - 'assets/icons/**'
       - 'assets/projects/**'
+      - 'assets/photo-original/**'
       - '.github/workflows/profile.yml'
 permissions:
   contents: write
