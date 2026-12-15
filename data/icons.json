@@ -1,0 +1,286 @@
+{
+  "graphql": {
+    "label": "GraphQL",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/graphql/graphql-plain.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "html5": {
+    "label": "HTML5",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "css3": {
+    "label": "CSS3",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "java": {
+    "label": "Java",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "javascript": {
+    "label": "JavaScript",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "python": {
+    "label": "Python",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "php": {
+    "label": "PHP",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "typescript": {
+    "label": "TypeScript",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "firebase": {
+    "label": "Firebase",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "vercel": {
+    "label": "Vercel",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "bootstrap": {
+    "label": "Bootstrap",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "chartjs": {
+    "label": "Chart.js",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/chartjs/chartjs-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "contextapi": {
+    "label": "Context API",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "expo": {
+    "label": "Expo",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/expo/expo-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "npm": {
+    "label": "npm",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/npm/npm-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "nestjs": {
+    "label": "NestJS",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "nodejs": {
+    "label": "Node.js",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "nodemon": {
+    "label": "Nodemon",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodemon/nodemon-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "pnpm": {
+    "label": "pnpm",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pnpm/pnpm-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "react": {
+    "label": "React",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "reactnative": {
+    "label": "React Native",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "reactrouter": {
+    "label": "React Router",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/reactrouter/reactrouter-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "reacthookform": {
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/reacthookform.svg",
+    "project": "Simple Icons",
+    "license": "CC0 / respective brand terms"
+  },
+  "sass": {
+    "label": "Sass",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/sass/sass-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "tailwindcss": {
+    "label": "Tailwind CSS",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "vite": {
+    "label": "Vite",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "yarn": {
+    "label": "Yarn",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/yarn/yarn-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "mongodb": {
+    "label": "MongoDB",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "mysql": {
+    "label": "MySQL",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "figma": {
+    "label": "Figma",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "matplotlib": {
+    "label": "Matplotlib",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/matplotlib/matplotlib-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "pandas": {
+    "label": "Pandas",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "numpy": {
+    "label": "NumPy",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/numpy/numpy-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "tensorflow": {
+    "label": "TensorFlow",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/tensorflow/tensorflow-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "scikitlearn": {
+    "label": "scikit-learn",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/scikitlearn/scikitlearn-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "pytorch": {
+    "label": "PyTorch",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/pytorch/pytorch-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "githubactions": {
+    "label": "GitHub Actions",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/githubactions/githubactions-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "github": {
+    "label": "GitHub",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/github/github-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "git": {
+    "label": "Git",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "postman": {
+    "label": "Postman",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/postman/postman-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "express": {
+    "label": "Express",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "wordpress": {
+    "label": "WordPress",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/wordpress/wordpress-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "technicaldocumentation": {
+    "label": "Technical Documentation",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/markdown/markdown-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "portfolio": {
+    "label": "Portfolio",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "linkedin": {
+    "label": "LinkedIn",
+    "source": "https://raw.githubusercontent.com/devicons/devicon/master/icons/linkedin/linkedin-original.svg",
+    "project": "Devicon",
+    "license": "MIT / respective brand terms"
+  },
+  "reactquery": {
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/reactquery.svg",
+    "project": "Simple Icons",
+    "license": "CC0 / respective brand terms"
+  },
+  "cisco": {
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/cisco.svg",
+    "project": "Simple Icons",
+    "license": "CC0 / respective brand terms"
+  },
+  "render": {
+    "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/render.svg",
+    "project": "Simple Icons",
+    "license": "CC0 / respective brand terms"
+  }
+}

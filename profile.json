@@ -1,0 +1,365 @@
+{
+  "name": "Maida Kosser",
+  "role": "MERN Stack Developer | SQA & Documentation",
+  "location": "Gujranwala, Pakistan",
+  "about": [
+    "Software Engineering graduate from GIFT University, CGPA 3.7 / 4.00.",
+    "I am a MERN stack developer working with React, MongoDB, Express and Node.js, alongside NestJS and React Native.",
+    "I work with REST APIs and GraphQL, and build responsive web and mobile interfaces.",
+    "My work also covers SQA, test-case design, technical documentation, WordPress and InVideo."
+  ],
+  "skills": [
+    "GraphQL",
+    "HTML5",
+    "CSS3",
+    "Java",
+    "JavaScript",
+    "Python",
+    "PHP",
+    "TypeScript",
+    "Firebase",
+    "Vercel",
+    "Render",
+    "Bootstrap",
+    "Chart.js",
+    "Context API",
+    "Expo",
+    "npm",
+    "NestJS",
+    "Node.js",
+    "Nodemon",
+    "pnpm",
+    "React",
+    "React Native",
+    "React Query",
+    "React Router",
+    "React Hook Form",
+    "Sass",
+    "Tailwind CSS",
+    "Vite",
+    "Yarn",
+    "MongoDB",
+    "MySQL",
+    "Figma",
+    "Matplotlib",
+    "Pandas",
+    "NumPy",
+    "TensorFlow",
+    "scikit-learn",
+    "PyTorch",
+    "GitHub Actions",
+    "GitHub",
+    "Git",
+    "Cisco",
+    "Postman",
+    "Express",
+    "WordPress",
+    "InVideo",
+    "SQA",
+    "Technical Documentation"
+  ],
+  "projects": [
+    {
+      "title": "SolarIQ",
+      "description": "Solar monitoring with dashboards, billing and a chatbot. I led frontend development.",
+      "stack": "React · React Native · MongoDB",
+      "url": "https://github.com/Solar-IQ/solariq-mobile"
+    },
+    {
+      "title": "Phishing Detection",
+      "description": "Team project classifying URLs with machine learning, a Flask API and a React interface.",
+      "stack": "React · Flask · Machine Learning",
+      "url": "https://github.com/MaidaKosser/Phishing_Detection_System"
+    },
+    {
+      "title": "Point of Sale",
+      "description": "Retail application with product management, stock tracking, checkout and receipts.",
+      "stack": "JavaScript · PHP · MySQL",
+      "url": "https://github.com/MaidaKosser/Point-of-Sale-System"
+    },
+    {
+      "title": "555 Inventory Management",
+      "description": "Inventory application for tracking stock and managing business operations.",
+      "stack": "Inventory · Business Applications",
+      "url": "https://github.com/moazam-attiq/555-Management-System"
+    },
+    {
+      "title": "LabLink",
+      "description": "Mobile lab-test booking with Firebase, designed to make diagnostic services easier to access.",
+      "stack": "React Native · Firebase",
+      "url": "https://github.com/MaidaKosser/LabLink"
+    },
+    {
+      "title": "Developer Portfolio",
+      "description": "My personal space for software, interface experiments and the projects I build along the way.",
+      "stack": "Web · UI Design",
+      "url": "https://github.com/MaidaKosser/portfolio-of-maida"
+    }
+  ],
+  "certificates": [
+    {
+      "title": "Google AI Fundamentals",
+      "url": "https://www.credly.com/badges/97d33dd8-e63c-422d-8266-06e8044122d5/linked_in_profile",
+      "platform": "Google / Credly",
+      "note": "AI concepts and responsible use",
+      "image": "assets/sources/certificate-01.png",
+      "preview_kind": "badge"
+    },
+    {
+      "title": "HEC Generative AI Training",
+      "url": "https://quiz.ideagist.com/ideagist-certificate?cert_hash=bc04b253634b7547",
+      "platform": "HEC / Ideagist",
+      "note": "Generative AI training",
+      "image": "assets/sources/certificate-02.png",
+      "preview_kind": "credential link; source image unavailable"
+    },
+    {
+      "title": "Google AI Essentials",
+      "url": "https://www.coursera.org/account/accomplishments/verify/BPJ7XKWL1JUZ",
+      "platform": "Google / Coursera",
+      "note": "Practical AI workflows",
+      "image": "assets/sources/certificate-03.png",
+      "preview_kind": "certificate",
+      "date": "29 Aug 2025"
+    },
+    {
+      "title": "WordPress Business Blog",
+      "url": "https://www.coursera.org/account/accomplishments/records/ZHNBX0ZNTC00",
+      "platform": "Coursera",
+      "note": "Business blogging with WordPress",
+      "image": "assets/sources/certificate-04.png",
+      "date": "5 Apr 2025",
+      "preview_kind": "certificate"
+    },
+    {
+      "title": "Website Build using WordPress",
+      "url": "https://coursera.org/share/48295418d1b1d604a8ec1d7f294daab8",
+      "platform": "Coursera",
+      "note": "Website creation with WordPress",
+      "image": "assets/sources/certificate-05.png",
+      "date": "29 Mar 2025",
+      "preview_kind": "certificate"
+    },
+    {
+      "title": "Python For Beginners",
+      "url": "https://www.udemy.com/certificate/UC-cba4c3d0-a5c8-4b35-a702-689c00405111/",
+      "platform": "Udemy",
+      "note": "Python programming foundations",
+      "image": "assets/sources/certificate-06.png",
+      "preview_kind": "certificate",
+      "date": "14 Oct 2024"
+    },
+    {
+      "title": "Foundations of User Experience Design",
+      "url": "https://coursera.org/share/bea06b8444a2558fc9672c05ec4ef234",
+      "platform": "Google / Coursera",
+      "note": "User experience design foundations",
+      "image": "assets/sources/certificate-07.png",
+      "date": "21 Jan 2024",
+      "preview_kind": "certificate"
+    },
+    {
+      "title": "Digital Video Editor",
+      "url": "https://www.udemy.com/certificate/UC-b7232883-f0a9-4ef9-ab7a-554dc93280f9/",
+      "platform": "Udemy",
+      "note": "Video editing and visual storytelling",
+      "image": "assets/sources/certificate-08.png",
+      "preview_kind": "certificate",
+      "date": "9 Dec 2023"
+    }
+  ],
+  "experience": [
+    "MERN Stack Developer Intern · U Devs · October 2025 – January 2026",
+    "Frontend Developer Intern · CodeAlpha · September – October 2025",
+    "Frontend Web Development Intern · Elevvo Pathways · September – October 2025"
+  ],
+  "socials": [
+    {
+      "title": "Portfolio",
+      "url": "https://maidakosser.github.io/portfolio-of-maida/"
+    },
+    {
+      "title": "LinkedIn",
+      "url": "https://www.linkedin.com/in/maida-kosser/"
+    },
+    {
+      "title": "GitHub",
+      "url": "https://github.com/MaidaKosser"
+    },
+    {
+      "title": "Email",
+      "url": "mailto:maidakosser01@gmail.com"
+    }
+  ],
+  "quote": "Build with purpose. Learn with patience. Improve with every commit.",
+  "github_user": "MaidaKosser",
+  "education": {
+    "degree": "BS Software Engineering",
+    "university": "GIFT University",
+    "year": "2026",
+    "cgpa": "3.7 / 4.00"
+  },
+  "additional_projects": [
+    {
+      "title": "AirportManagementSystem",
+      "url": "https://github.com/MaidaKosser/AirportManagementSystem"
+    },
+    {
+      "title": "Bus Ticket Booking System",
+      "url": "https://github.com/MaidaKosser/Bus-Ticket-Booking-System"
+    },
+    {
+      "title": "CodeAlpha_Calculator",
+      "url": "https://github.com/MaidaKosser/CodeAlpha_Calculator"
+    },
+    {
+      "title": "CodeAlpha_ImageGallery",
+      "url": "https://github.com/MaidaKosser/CodeAlpha_ImageGallery"
+    },
+    {
+      "title": "Collapsible Sidebar",
+      "url": "https://github.com/MaidaKosser/Collapsible-Sidebar"
+    },
+    {
+      "title": "ContactForm",
+      "url": "https://github.com/MaidaKosser/ContactForm"
+    },
+    {
+      "title": "FinanceTrackingApp",
+      "url": "https://github.com/MaidaKosser/FinanceTrackingApp"
+    },
+    {
+      "title": "GSG",
+      "url": "https://github.com/MaidaKosser/GSG"
+    },
+    {
+      "title": "HMS Documentation",
+      "url": "https://github.com/MaidaKosser/HMS-Documentation"
+    },
+    {
+      "title": "HospitalManagementSystem",
+      "url": "https://github.com/MaidaKosser/HospitalManagementSystem"
+    },
+    {
+      "title": "Hotel Management System",
+      "url": "https://github.com/MaidaKosser/Hotel-Management-System"
+    },
+    {
+      "title": "Insight Journal",
+      "url": "https://github.com/MaidaKosser/Insight-Journal"
+    },
+    {
+      "title": "Matchmaking Web",
+      "url": "https://github.com/MaidaKosser/Matchmaking-Web"
+    },
+    {
+      "title": "MDP GridWorld",
+      "url": "https://github.com/MaidaKosser/MDP-GridWorld"
+    },
+    {
+      "title": "Mind Pulse",
+      "url": "https://github.com/MaidaKosser/Mind-Pulse"
+    },
+    {
+      "title": "Portfolio",
+      "url": "https://github.com/MaidaKosser/Portfolio"
+    },
+    {
+      "title": "POS_Documentation",
+      "url": "https://github.com/MaidaKosser/POS_Documentation"
+    },
+    {
+      "title": "SchoolSystemWebsite",
+      "url": "https://github.com/MaidaKosser/SchoolSystemWebsite"
+    },
+    {
+      "title": "Snapchat TestCasesDesign",
+      "url": "https://github.com/MaidaKosser/Snapchat-TestCasesDesign"
+    },
+    {
+      "title": "TaskFlow",
+      "url": "https://github.com/MaidaKosser/TaskFlow"
+    },
+    {
+      "title": "ToDoList",
+      "url": "https://github.com/MaidaKosser/ToDoList"
+    },
+    {
+      "title": "University Smart Bus and Route Management System",
+      "url": "https://github.com/MaidaKosser/University-Smart-Bus-and-Route-Management-System"
+    },
+    {
+      "title": "UniversityNetworkingSystem_CiscoPacketTracer",
+      "url": "https://github.com/MaidaKosser/UniversityNetworkingSystem_CiscoPacketTracer"
+    }
+  ],
+  "skill_groups": [
+    [
+      "MERN + MOBILE",
+      "React / MongoDB / Express / Node.js / React Native / Expo / NestJS / GraphQL"
+    ],
+    [
+      "WEB INTERFACES",
+      "JavaScript / TypeScript / HTML5 / CSS3 / Tailwind CSS / Bootstrap / Sass / WordPress"
+    ],
+    [
+      "STATE + TOOLING",
+      "Context API / React Query / React Router / React Hook Form / Chart.js / Vite / npm / pnpm / Yarn"
+    ],
+    [
+      "BACKEND + DATA",
+      "PHP / Firebase / MySQL / Python / Java / Nodemon / REST APIs"
+    ],
+    [
+      "ML + DATA SCIENCE",
+      "Matplotlib / Pandas / NumPy / TensorFlow / scikit-learn / PyTorch"
+    ],
+    [
+      "QUALITY + DOCUMENTATION",
+      "SQA / Test-case design / Technical Documentation / Postman / Cisco"
+    ],
+    [
+      "DESIGN + DELIVERY",
+      "Figma / InVideo / Git / GitHub / GitHub Actions / Vercel / Render"
+    ]
+  ],
+  "organizations": [
+    {
+      "title": "Solar-IQ",
+      "url": "https://github.com/Solar-IQ",
+      "image": "assets/sources/solar-iq.png",
+      "artwork_url": "https://avatars.githubusercontent.com/u/360679776?s=128&v=4"
+    }
+  ],
+  "github_achievements": [
+    {
+      "title": "Pull Shark",
+      "url": "https://github.com/MaidaKosser?achievement=pull-shark&tab=achievements",
+      "image": "assets/sources/pull-shark.png",
+      "artwork_url": "https://github.githubassets.com/assets/pull-shark-default-498c279a747d.png"
+    },
+    {
+      "title": "YOLO",
+      "url": "https://github.com/MaidaKosser?achievement=yolo&tab=achievements",
+      "image": "assets/sources/yolo.png",
+      "artwork_url": "https://github.githubassets.com/assets/yolo-default-be0bbff04951.png"
+    }
+  ],
+  "quote_review": {
+    "status": "awaiting user choice",
+    "options": [
+      "A little magic, a lot of logic — I build what I imagine.",
+      "Dream in pastels. Think in logic. Build with purpose.",
+      "Turning curiosity into code, one thoughtful detail at a time."
+    ],
+    "proposed_quote": "A little magic, a lot of logic — I build what I imagine."
+  },
+  "photo": {
+    "path": "assets/maida-kosser.jpg",
+    "sha256": "55719090d8a2d5eead73cb12559ecb17e8fa1ce041a20b63666c8067791e80ca",
+    "width": 400,
+    "height": 400,
+    "preserve_original": true
+  },
+  "credit": "Designed by MaidaKosser"
+}
