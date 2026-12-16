@@ -12,6 +12,10 @@ ROOT=Path(__file__).resolve().parents[1]
 def write_preview(portable=True,filename='MaidaKosser-theme-preview.html'):
     profile=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
     html=(ROOT/'preview-dark.html').read_text(encoding='utf-8')
+    if re.search(r'(?m)^(?:<<<<<<<(?: .*)?|=======|>>>>>>>(?: .*)?)$',html):
+        raise ValueError('Unresolved merge markers in the source preview; regenerate with scripts/render.py first.')
+    if html.lower().count('<!doctype html')!=1:
+        raise ValueError('The source preview must contain one HTML document.')
     body=html.split('<main>',1)[1].rsplit('</main>',1)[0]
     body=re.sub(r'<p align="center"><a href="#about">.*?</p>','',body,count=1,flags=re.S)
     socials=[]
@@ -38,7 +42,8 @@ def write_preview(portable=True,filename='MaidaKosser-theme-preview.html'):
             width,height=map(float,view[1].split()[2:]) if view else (1200,280)
         else:
             with Image.open(ROOT/path) as im:width,height=im.size
-        return 'data-image-index="'+str(i)+'" style="aspect-ratio:'+str(width)+' / '+str(height)+'" decoding="async"'
+        initial=('src="'+sources['dark'][i]+'" fetchpriority="high" ' if i==0 else '')
+        return initial+'data-image-index="'+str(i)+'" style="aspect-ratio:'+str(width)+' / '+str(height)+'" decoding="async"'
     body=re.sub(r'src="(assets/[^"]+)"',index_image,body)
     data=json.dumps(sources,ensure_ascii=True).replace('<',r'\u003c')
     template='''<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maida Kosser - Moonlit Bloom</title>
@@ -58,7 +63,7 @@ html{scroll-padding-top:calc(var(--header-height,80px) + 14px)}
 @media(max-width:980px){.header-inner{gap:8px;padding:12px 16px}.brand{margin-right:auto;font-size:20px}.theme-controls{margin-left:0;order:2}.theme-controls button{font-size:14px;padding:9px 11px}.menu-toggle{order:3;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:10px;background:var(--surface);border:1px solid var(--line);border-radius:13px}.section-nav{order:4;display:none;flex-basis:100%;min-width:0;flex-wrap:wrap;overflow:visible;margin-top:7px;padding-top:10px;border-top:1px solid var(--line);gap:4px 8px}.section-nav.is-open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.section-nav a{padding:10px 12px;min-height:44px;border-radius:10px;font-size:15px;background:var(--surface);white-space:nowrap}}
 
 </style></head><body><header class="profile-header"><div class="header-inner"><a class="brand" href="#top" aria-label="Maida Kosser, back to top">MK ✦</a><nav class="section-nav" id="section-nav" aria-label="Profile sections"><a href="#about">About</a><a href="#stack">Toolkit</a><a href="#projects">Projects</a><a href="#experience">Journey</a><a href="#certificates">Certificates</a><a href="#github">GitHub</a><a href="#connect">Connect</a></nav><div class="theme-controls" role="group" aria-label="Color theme"><button type="button" id="light" aria-pressed="false">☀ Light</button><button type="button" id="dark" aria-pressed="true">☾ Dark</button></div><button class="menu-toggle" type="button" id="menu-toggle" aria-controls="section-nav" aria-expanded="false" aria-label="Open navigation menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div></header><main id="profile"><a id="top"></a>__BODY__</main>
-<script>const themeImages=__SOURCES__;function theme(mode){if(!themeImages[mode])return;document.documentElement.dataset.theme=mode;document.querySelectorAll('img[data-image-index]').forEach(img=>{img.src=themeImages[mode][Number(img.dataset.imageIndex)];});for(const id of ['dark','light'])document.getElementById(id).setAttribute('aria-pressed',String(id===mode));}for(const id of ['dark','light'])document.getElementById(id).addEventListener('click',event=>{event.preventDefault();theme(id);});theme('dark');
+<script>const themeImages=__SOURCES__;function theme(mode){if(!themeImages[mode])return;document.documentElement.dataset.theme=mode;document.querySelectorAll('img[data-image-index]').forEach(img=>{const next=themeImages[mode][Number(img.dataset.imageIndex)];if(img.getAttribute('src')!==next)img.src=next;});for(const id of ['dark','light'])document.getElementById(id).setAttribute('aria-pressed',String(id===mode));}for(const id of ['dark','light'])document.getElementById(id).addEventListener('click',event=>{event.preventDefault();theme(id);});theme('dark');
 const menuButton=document.getElementById('menu-toggle');
 const sectionNav=document.getElementById('section-nav');
 function syncHeaderHeight(){document.documentElement.style.setProperty('--header-height',Math.ceil(document.querySelector('.profile-header').getBoundingClientRect().height)+'px');}
@@ -73,6 +78,7 @@ syncHeaderHeight();
     result=template.replace('__BODY__',body).replace('__SOURCES__',data)
     dest=ROOT/filename;dest.write_text(result,encoding='utf-8')
     assert '<iframe' not in result and 'href="README-dark.md"' not in result
+    assert result.lower().count('<!doctype html')==1, 'Duplicate HTML documents in preview'
     print(f'Exported {filename}: one header, same-page sections, in-place theme toggle, large social links.')
 
 
