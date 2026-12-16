@@ -28,11 +28,6 @@ def main():
     assert streaks(days([('2025-12-31',1),('2026-01-01',1)]),date(2026,1,1)) == (2,2)
     assert streaks(days([('2026-12-13',1),('2026-12-14',0),('2026-12-15',0)]),date(2026,12,16)) == (0,1)
     readme = (ROOT/'README.md').read_text(encoding='utf-8')
-    for name in ['README.md','README-dark.md','README-light.md','preview-dark.html','preview-light.html','preview.html','MaidaKosser-theme-preview.html']:
-        content=(ROOT/name).read_text(encoding='utf-8')
-        assert not re.search(r'(?m)^(?:<<<<<<<(?: .*)?|=======|>>>>>>>(?: .*)?)$',content), 'Unresolved merge marker: '+name
-        if name.endswith('.html'):
-            assert content.lower().count('<!doctype html')==1, 'Duplicate HTML document: '+name
     assert p['education']['cgpa'] == '3.7 / 4.00'
     assert '3.71' not in readme and 'lamiakajal' not in readme.lower()
     for marker in ('about','stack','projects','experience','certificates','github','snake','connect','achievements','top-repo','quote'):
@@ -106,4 +101,10 @@ def main():
     print(f'PASS: {pictures} adaptive images / {len(sources)} theme assets; exact links for 6 projects, 8 credentials, 4 socials and 3 internships; original photo bytes identical in both themes; no photo filters; CGPA 3.7; all GIF frames; calendar/streak checks.')
 
 
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    for filename in ['README.md','README-dark.md','README-light.md','preview-dark.html','preview-light.html','preview.html','MaidaKosser-theme-preview.html']:
+        content=(ROOT/filename).read_text(encoding='utf-8')
+        assert not re.search(r'(?m)^(?:<<<<<<<(?: .*)?|=======|>>>>>>>(?: .*)?)$',content), filename+' contains conflict markers'
+        if filename.endswith('.html'):
+            assert content.lower().count('<!doctype html')==1, filename+' contains duplicate documents'
+    main()

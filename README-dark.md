@@ -10,7 +10,7 @@
 
 <img src="assets/generated/dark/about.gif" alt="GIFT University graduate / CGPA 3.7 / 4.00 / 8 certificates / 3 internships" width="100%" />
 
-MERN stack developer with a soft spot for thoughtful UI, SQA and clear documentation.
+I’m Maida, a MERN stack developer and Software Engineering graduate building web and mobile experiences with React, NestJS and React Native. From REST APIs and GraphQL to SQA and technical documentation, I bring thoughtful interfaces, reliable functionality and clear communication to every project.
 
 <a name="stack"></a>
 

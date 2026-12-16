@@ -13,9 +13,9 @@ def write_preview(portable=True,filename='MaidaKosser-theme-preview.html'):
     profile=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
     html=(ROOT/'preview-dark.html').read_text(encoding='utf-8')
     if re.search(r'(?m)^(?:<<<<<<<(?: .*)?|=======|>>>>>>>(?: .*)?)$',html):
-        raise ValueError('Unresolved merge markers in the source preview; regenerate with scripts/render.py first.')
-    if html.lower().count('<!doctype html')!=1:
-        raise ValueError('The source preview must contain one HTML document.')
+        raise ValueError('Resolve conflict markers in preview-dark.html before exporting')
+    if html.lower().count('<!doctype html') != 1:
+        raise ValueError('The source preview must contain exactly one HTML document')
     body=html.split('<main>',1)[1].rsplit('</main>',1)[0]
     body=re.sub(r'<p align="center"><a href="#about">.*?</p>','',body,count=1,flags=re.S)
     socials=[]
@@ -76,9 +76,10 @@ matchMedia('(min-width:981px)').addEventListener('change',event=>{if(event.match
 syncHeaderHeight();
 </script></body></html>'''
     result=template.replace('__BODY__',body).replace('__SOURCES__',data)
+    result=result.replace('MK ?', 'MK &#10022;').replace('>? Light<','>&#9728; Light<').replace('>? Dark<','>&#9790; Dark<')
+    assert result.lower().count('<!doctype html') == 1
     dest=ROOT/filename;dest.write_text(result,encoding='utf-8')
     assert '<iframe' not in result and 'href="README-dark.md"' not in result
-    assert result.lower().count('<!doctype html')==1, 'Duplicate HTML documents in preview'
     print(f'Exported {filename}: one header, same-page sections, in-place theme toggle, large social links.')
 
 
