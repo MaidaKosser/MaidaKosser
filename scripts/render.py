@@ -744,6 +744,7 @@ def build_themes():
     (ROOT/'README.md').write_text(adaptive,encoding='utf-8')
     from export_preview import write_preview
     write_preview(portable=False,filename='preview.html')
+    write_preview()
     make_comparison()
     print('Built light and dark artwork, adaptive README, and clickable theme preview.')
 
