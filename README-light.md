@@ -1,8 +1,8 @@
-<!-- Original design: Moonlit Bloom. Edit profile.json; run scripts/render.py. -->
+<!-- Edit profile.json; run scripts/render.py. -->
 
-<img src="assets/generated/light/hero.svg" alt="Maida Kosser — Software Engineer. React, MERN and React Native. Gujranwala, Pakistan." width="100%" />
+<img src="assets/generated/light/hero.svg" alt="Maida Kosser / I’m Maida, a MERN stack developer and Software Engineering graduate building web and mobile experiences with React, NestJS and React Native. From REST APIs and GraphQL to SQA and technical documentation, I bring thoughtful interfaces, reliable functionality and clear communication to every project." width="100%" />
 
-<p align="center"><a href="#about">About</a> · <a href="#stack">Stack</a> · <a href="#projects">Projects</a> · <a href="#experience">Experience</a> · <a href="#certificates">Certificates</a> · <a href="#github">GitHub</a> · <a href="#connect">Connect</a></p>
+<p align="center"><a href="#about"><img src="assets/generated/light/nav-01.gif" alt="About" width="13%" /></a> <a href="#stack"><img src="assets/generated/light/nav-02.gif" alt="Stack" width="13%" /></a> <a href="#projects"><img src="assets/generated/light/nav-03.gif" alt="Projects" width="13%" /></a> <a href="#experience"><img src="assets/generated/light/nav-04.gif" alt="Experience" width="13%" /></a> <a href="#certificates"><img src="assets/generated/light/nav-05.gif" alt="Certificates" width="13%" /></a> <a href="#github"><img src="assets/generated/light/nav-06.gif" alt="GitHub" width="13%" /></a> <a href="#connect"><img src="assets/generated/light/nav-07.gif" alt="Connect" width="13%" /></a></p>
 
 <a name="about"></a>
 
@@ -10,21 +10,11 @@
 
 <img src="assets/generated/light/about.gif" alt="GIFT University graduate / CGPA 3.7 / 4.00 / 8 certificates / 3 internships" width="100%" />
 
-<img src="assets/generated/light/description.gif" alt="I’m Maida, a MERN stack developer and Software Engineering graduate building web and mobile experiences with React, NestJS and React Native. From REST APIs and GraphQL to SQA and technical documentation, I bring thoughtful interfaces, reliable functionality and clear communication to every project." width="100%" />
-
 <a name="stack"></a>
 
 <img src="assets/generated/light/section-02.gif" width="100%" alt="My little toolkit." />
 
 <img src="assets/generated/light/skills.gif" alt="Tech stack: GraphQL, HTML5, CSS3, Java, JavaScript, Python, PHP, TypeScript, Firebase, Vercel, Render, Bootstrap, Chart.js, Context API, Expo, npm, NestJS, Node.js, Nodemon, pnpm, React, React Native, React Query, React Router, React Hook Form, Sass, Tailwind CSS, Vite, Yarn, MongoDB, MySQL, Figma, Matplotlib, Pandas, NumPy, TensorFlow, scikit-learn, PyTorch, GitHub Actions, GitHub, Git, Cisco, Postman, Express, WordPress, InVideo, SQA, Technical Documentation, Streamlit" width="100%" />
-
-<details><summary>View the full skill list as text</summary>
-
-GraphQL · HTML5 · CSS3 · Java · JavaScript · Python · PHP · TypeScript · Firebase · Vercel · Render · Bootstrap · Chart.js · Context API · Expo · npm · NestJS · Node.js · Nodemon · pnpm · React · React Native · React Query · React Router · React Hook Form · Sass · Tailwind CSS · Vite · Yarn · MongoDB · MySQL · Figma · Matplotlib · Pandas · NumPy · TensorFlow · scikit-learn · PyTorch · GitHub Actions · GitHub · Git · Cisco · Postman · Express · WordPress · InVideo · SQA · Technical Documentation · Streamlit
-
-RESTful APIs · Postman · Vercel · VS Code · Jira · Wireframing · Responsive design
-
-</details>
 
 <a name="projects"></a>
 
@@ -45,7 +35,7 @@ RESTful APIs · Postman · Vercel · VS Code · Jira · Wireframing · Responsiv
 <a href="https://github.com/MaidaKosser/portfolio-of-maida"><img src="assets/generated/light/project-06.gif" alt="Portfolio: My projects, interfaces and coding experiments. Stack: Web · UI Design." width="48%" /></a>
 </p>
 
-<details><summary>More projects</summary>
+<details><summary>Open the project collection</summary>
 
 <p align="center"><a href="https://github.com/MaidaKosser/AirportManagementSystem"><img src="assets/generated/light/more-project-01.gif" alt="AirportManagementSystem" width="48%" /></a> <a href="https://github.com/MaidaKosser/Bus-Ticket-Booking-System"><img src="assets/generated/light/more-project-02.gif" alt="Bus Ticket Booking System" width="48%" /></a></p>
 
@@ -167,4 +157,4 @@ UTC contribution dates. The current streak can include yesterday when today is q
 
 <p align="center"><a href="https://maidakosser.github.io/portfolio-of-maida/"><img src="assets/generated/light/social-01.gif" alt="Portfolio - connect with Maida Kosser" width="23%" /></a> <a href="https://www.linkedin.com/in/maida-kosser/"><img src="assets/generated/light/social-02.gif" alt="LinkedIn - connect with Maida Kosser" width="23%" /></a> <a href="https://github.com/MaidaKosser"><img src="assets/generated/light/social-03.gif" alt="GitHub - connect with Maida Kosser" width="23%" /></a> <a href="mailto:maidakosser01@gmail.com"><img src="assets/generated/light/social-04.gif" alt="Email - connect with Maida Kosser" width="23%" /></a></p>
 
-<img src="assets/generated/light/signature.gif" alt="Designed by Maida Kosser — original Moonlit Bloom profile design" width="100%" />
+<img src="assets/generated/light/signature.gif" alt="Good things begin with a little curiosity. Thanks for stopping by." width="100%" />

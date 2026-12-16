@@ -129,11 +129,12 @@ def sparkle(d,x,y,r,color):
     d.polygon([(x,y-r),(x+r*.35,y-r*.35),(x+r,y),(x+r*.35,y+r*.35),(x,y+r),(x-r*.35,y+r*.35),(x-r,y),(x-r*.35,y-r*.35)],fill=color)
 
 
-def bloom(d,cx,cy,r,color):
-    for k in range(6):
-        a=k*math.pi/3;x=cx+math.cos(a)*r*.57;y=cy+math.sin(a)*r*.57
-        d.ellipse((x-r*.36,y-r*.36,x+r*.36,y+r*.36),outline=color,width=2)
-    d.ellipse((cx-r*.13,cy-r*.13,cx+r*.13,cy+r*.13),fill=color)
+def orbit_mark(d,cx,cy,r,color):
+    d.rounded_rectangle((cx-r,cy-r,cx+r,cy+r),max(4,int(r*.3)),outline=color,width=2)
+    d.line((cx-r*.45,cy,cx-r*.1,cy-r*.3),fill=color,width=2)
+    d.line((cx-r*.45,cy,cx-r*.1,cy+r*.3),fill=color,width=2)
+    d.line((cx+r*.45,cy,cx+r*.1,cy-r*.3),fill=color,width=2)
+    d.line((cx+r*.45,cy,cx+r*.1,cy+r*.3),fill=color,width=2)
 
 
 def hero():
@@ -141,22 +142,20 @@ def hero():
     # Original orbit-and-petal monogram; the rejected photo is never drawn.
     d.ellipse((741,13,1181,441),outline=BORDER,width=2)
     d.arc((759,31,1163,423),210,355,fill=MINT,width=3)
-    bloom(d,766,94,41,LILAC);bloom(d,1151,365,34,MINT)
+    orbit_mark(d,766,94,41,LILAC);orbit_mark(d,1151,365,34,MINT)
     d.rounded_rectangle((823,67,1131,375),28,fill=SURFACE,outline=LILAC,width=2)
     # Photographs are never baked into a palette-limited GIF. An approved original,
     # when supplied, is rendered as a separate, untouched image in the README.
     d.ellipse((845,89,1110,353),fill=BG,outline=BORDER,width=2)
     text(d,(879,147),'MK',99,LILAC,True)
-    bloom(d,978,305,24,MINT)
+    orbit_mark(d,978,305,24,MINT)
     text(d,(49,37),'MAIDA / SOFTWARE ENGINEER',16,MINT,mono=True)
-    text(d,(45,91),'MAIDA',83,WHITE,True)
-    text(d,(42,177),'KOSSER',83,LILAC,True)
-    text(d,(50,283),'Soft hues. Sharp logic.',27,WHITE)
-    pill(d,49,343,'MERN  /  SQA  /  DOCS',MINT,16)
-    text(d,(51,399),'GUJRANWALA, PK  /  GIFT UNIVERSITY',13,MUTED,mono=True)
-    pill(d,889,394,'<maida />',LILAC,15)
-    d.line([(555,303),(587,288),(619,306),(651,289),(683,304)],fill=MINT,width=2)
+    text(d,(45,75),'MAIDA',65,WHITE,True)
+    text(d,(45,145),'KOSSER',65,LILAC,True)
     p=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
+    multiline(d,(49,239),p['display_about'],650,19,WHITE,leading=25)
+    pill(d,49,399,'MERN  /  REACT NATIVE  /  SQA',MINT,14)
+    pill(d,889,394,'<maida />',LILAC,15)
     if p['photo'].get('approved_for_display'):
         # Preserve the exact uploaded photo inside SVG, avoiding GIF color quantization.
         raw=(ROOT/p['photo']['path']).read_bytes()
@@ -394,14 +393,11 @@ def momentum_card(a):
     return im,save(im,'momentum.png')
 
 
-def description_card(p):
-    body=p['display_about']
-    lines=wrap(body,1040,25)
-    im=base(1200,142+len(lines)*38,True);d=ImageDraw.Draw(im)
-    pill(d,36,25,'THE PERSON BEHIND THE CODE',MINT,14)
-    multiline(d,(40,86),body,1040,25,WHITE,leading=38)
-    bloom(d,1143,54,22,LILAC)
-    return im,save(im,'description.png')
+def navigation_card(label,index):
+    im=base(162,76,True);d=ImageDraw.Draw(im)
+    width=font(19,True).getlength(label)
+    text(d,((162-width)/2,26),label,19,LILAC,True)
+    return save(im,f'nav-{index:02d}.png')
 
 
 def action_card(title,subtitle,filename,width=1200):
@@ -475,25 +471,21 @@ def snake(a):
 
 def footer():
     im=base(1200,140,True);d=ImageDraw.Draw(im)
-    bloom(d,1105,70,36,MINT)
+    orbit_mark(d,1105,70,36,MINT)
     text(d,(34,24),"LET'S BUILD SOMETHING THOUGHTFUL.",25,WHITE,True)
     text(d,(36,79),'maidakosser01@gmail.com',21,LILAC)
     return im,save(im,'footer.png')
 
 
 def signature():
-    im=Image.new('RGB',(1200,170),BG);d=ImageDraw.Draw(im)
-    d.arc((104,-72,1096,247),8,172,fill=BORDER,width=2)
-    for cx,cy,r,color in [(112,78,29,LILAC),(1086,82,31,MINT)]:
-        bloom(d,cx,cy,r,color)
-    for x,y,r in [(201,53,5),(995,40,5),(1017,122,4),(171,128,4)]:
-        sparkle(d,x,y,r,MINT)
-    for value,y,size,color,bold in [('Designed by',31,18,MUTED,False),('Maida Kosser',62,43,LILAC,True)]:
-        width=font(size,bold).getlength(value)
-        text(d,(600-width/2,y),value,size,color,bold)
-    d.line((487,132,560,132),fill=BORDER,width=1)
-    d.line((640,132,713,132),fill=BORDER,width=1)
-    sparkle(d,600,132,6,MINT)
+    im=base(1200,180,True);d=ImageDraw.Draw(im)
+    for x in [40,1100]:orbit_mark(d,x+30,90,25,LILAC)
+    title='Good things begin with a little curiosity.'
+    width=font(30,True).getlength(title)
+    text(d,((1200-width)/2,45),title,30,WHITE,True)
+    subtitle='Thanks for stopping by. Let us build something meaningful.'
+    width=font(18).getlength(subtitle)
+    text(d,((1200-width)/2,101),subtitle,18,MUTED)
     return im,save(im,'signature.png')
 
 
@@ -526,7 +518,7 @@ def badge_card(badge,i):
         icon=ImageOps.contain(Image.open(path).convert('RGBA'),(101,101));im.paste(icon,(20,15),icon)
     text(d,(156,24),badge['title'],29,WHITE,True)
     text(d,(158,76),'GITHUB ACHIEVEMENT / OPEN BADGE',13,LILAC,mono=True)
-    bloom(d,1103,66,31,LILAC)
+    orbit_mark(d,1103,66,31,LILAC)
     return im,save(im,f'badge-{i+1:02d}.png')
 
 
@@ -629,20 +621,20 @@ def project_notes(p):
 def build():
     p=json.loads((ROOT/'profile.json').read_text(encoding='utf-8'))
     a=json.loads((ROOT/'data/activity.json').read_text(encoding='utf-8'))
-    md=['<!-- Original design: Moonlit Bloom. Edit profile.json; run scripts/render.py. -->',img(hero(),'Maida Kosser — Software Engineer. React, MERN and React Native. Gujranwala, Pakistan.'),
-        '<p align="center"><a href="#about">About</a> · <a href="#stack">Stack</a> · <a href="#projects">Projects</a> · <a href="#experience">Experience</a> · <a href="#certificates">Certificates</a> · <a href="#github">GitHub</a> · <a href="#connect">Connect</a></p>']
-    preview_blocks.append(Image.open(OUT/'hero-still.png').copy())
-    prose_preview(['ABOUT  /  STACK  /  PROJECTS  /  EXPERIENCE  /  CERTIFICATES  /  GITHUB  /  CONNECT'])
+    md=['<!-- Edit profile.json; run scripts/render.py. -->',img(hero(),p['name']+' / '+p['display_about'])]
+    navigation=[]
+    for i,label in enumerate(['About','Stack','Projects','Experience','Certificates','GitHub','Connect'],1):
+        src=navigation_card(label,i)
+        navigation.append('<a href="#'+label.lower()+'">'+img(src,label,'13%')+'</a>')
+    md.append('<p align="center">'+' '.join(navigation)+'</p>')
     def section(anchor,num,title,subtitle):
         md.extend([f'<a name="{anchor}"></a>',heading(num,title,subtitle)])
     def panel(fn,alt):
         im,src=fn;preview_blocks.append(im);md.append(img(src,alt))
     section('about','01','A little about me.','Software engineering with a creative point of view.')
     panel(about(p),'GIFT University graduate / CGPA 3.7 / 4.00 / 8 certificates / 3 internships')
-    panel(description_card(p),p['display_about'])
     section('stack','02','My little toolkit.','The tools behind the interfaces and the logic.')
     panel(skills(),'Tech stack: '+', '.join(p['skills']))
-    md.append('<details><summary>View the full skill list as text</summary>\n\n'+' · '.join(p['skills'])+'\n\nRESTful APIs · Postman · Vercel · VS Code · Jira · Wireframing · Responsive design\n\n</details>')
     section('projects','03','Made with care.','Real projects. Different problems. Room to keep growing.')
     cards=[]; card_html=[]
     for i,project in enumerate(p['projects']):
@@ -662,8 +654,8 @@ def build():
         text(d,(25,im.height-40),'OPEN REPOSITORY  /  GITHUB',12,MUTED,mono=True)
         src=save(im,f'more-project-{i+1:02d}.png')
         more.append('<a href="'+escape(item['url'],quote=True)+'">'+img(src,item['title'],'48%')+'</a>')
-    md.append('<details><summary>More projects</summary>\n\n'+'\n\n'.join('<p align="center">'+' '.join(more[i:i+2])+'</p>' for i in range(0,len(more),2))+'\n\n</details>')
-    _,src=action_card('Explore all my projects','More ideas, experiments and things I have built.','browse-projects.png')
+    md.append('<details><summary>Open the project collection</summary>\n\n'+'\n\n'.join('<p align="center">'+' '.join(more[i:i+2])+'</p>' for i in range(0,len(more),2))+'\n\n</details>')
+    _,src=action_card('The project collection','Explore my repositories, experiments and ideas in progress.','browse-projects.png')
     md.append('<a href="https://github.com/MaidaKosser?tab=repositories">'+img(src,'Explore all my projects')+'</a>')
     section('services','04','What I do.','From the first screen to the supporting workflow.')
     panel(services(),'Responsive frontend interfaces · React Native mobile UI · Node and NestJS APIs · SQL and NoSQL database workflows')
@@ -721,7 +713,7 @@ def build():
     preview_blocks.append(row)
     md.append('<p align="center">'+' '.join(social_html)+'</p>')
     im,src=signature();preview_blocks.append(im)
-    md.append(img(src,'Designed by Maida Kosser — original Moonlit Bloom profile design'))
+    md.append(img(src,'Good things begin with a little curiosity. Thanks for stopping by.'))
     (ROOT/f'README-{THEME}.md').write_text('\n\n'.join(md)+'\n',encoding='utf-8')
     print('Rendered themed README and artwork.')
 

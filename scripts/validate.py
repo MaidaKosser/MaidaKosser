@@ -34,7 +34,7 @@ def main():
         assert f'name="{marker}"' in readme
     assert 'Prisma' not in json.dumps(p) and 'PostgreSQL' not in json.dumps(p)
     assert all(word in p['skills'] for word in ['WordPress','InVideo','SQA','Technical Documentation','Streamlit','Vercel'])
-    assert 'Designed by Maida Kosser' in readme
+    assert 'Good things begin with a little curiosity.' in readme
     assert 'href="README-light.md"' not in readme and 'href="README-dark.md"' not in readme
     assert 'SQA' in readme and 'MERN stack developer' in readme
     assert hashlib.sha256((ROOT/p['photo']['path']).read_bytes()).hexdigest() == p['photo']['sha256']
@@ -87,12 +87,14 @@ def main():
             for index,item in enumerate(items,1):
                 assert item['url'], item['title']+' must have a destination'
                 assert parser.images[f'assets/generated/{theme}/{kind}-{index:02d}.gif']==item['url'],item['title']
-        assert 'Designed by Maida Kosser' in preview
+        assert 'Good things begin with a little curiosity.' in preview
         assert '3.71' not in preview
         paragraphs=re.findall(r'<p align="center">(.*?)</p>',preview,re.S)
         assert any(all(f'social-{j:02d}.gif' in part for j in range(1,5)) for part in paragraphs), 'Social icons must share one row'
         assert f'assets/generated/{theme}/momentum.gif' in preview
-        assert f'assets/generated/{theme}/description.gif' in preview
+        assert 'View the full skill list as text' not in preview
+        assert 'Designed by Maida Kosser' not in preview
+        assert all(f'assets/generated/{theme}/nav-{i:02d}.gif' in preview for i in range(1,8))
         assert f'assets/generated/{theme}/browse-projects.gif' in preview
         for i,item in enumerate(p['additional_projects'],1):
             assert parser.images[f'assets/generated/{theme}/more-project-{i:02d}.gif']==item['url']
