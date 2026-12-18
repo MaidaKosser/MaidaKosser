@@ -115,11 +115,11 @@
 
 <img src="assets/generated/dark/section-08.gif" width="100%" alt="GitHub in motion." />
 
-<img src="assets/generated/dark/github-stats.gif" alt="150 contributions; 28 public repositories; 24 active contribution dates; 1 stars. Updated 2026-12-17 UTC." width="100%" />
+<img src="assets/generated/dark/github-stats.gif" alt="150 contributions; 28 public repositories; 24 active contribution dates; 1 stars. Updated 2026-12-18 UTC." width="100%" />
 
-<img src="assets/generated/dark/streaks.gif" alt="Current contribution streak: 2 days. Longest streak in this calendar: 8 days. GitHub followers: 5." width="100%" />
+<img src="assets/generated/dark/streaks.gif" alt="Current contribution streak: 0 days. Longest streak in this calendar: 8 days. GitHub followers: 5." width="100%" />
 
-<img src="assets/generated/dark/momentum.gif" alt="Donut chart: contribution shares by weekday over the last 84 days ending 2026-12-17." width="100%" />
+<img src="assets/generated/dark/momentum.gif" alt="Donut chart: contribution shares by weekday over the last 84 days ending 2026-12-18." width="100%" />
 
 <img src="assets/generated/dark/languages.gif" alt="Primary languages of non-fork public repositories. Counts are repository counts, not proficiency scores." width="100%" />
 
